@@ -12,13 +12,13 @@ sysdir='/etc/systemd/system/'
 service_file="${sysdir}airupnp.service"
 
 # Check Privileges
-if [ "$(id -u)" -ne 0 ]; then
+if [ "$(id --user)" -ne 0 ]; then
   printf "${YELLOW}WARNING: ${NC}Please run with sudo privileges.\n"
   exit 1
 fi
 
 # Check OS
-if [ "$(uname -s)" != "Linux" ]; then
+if [ "$(uname --kernel-name)" != "Linux" ]; then
   printf "${RED}ERROR: ${NC}This uninstaller is only supported on Linux systems.\n"
   exit 1
 fi
@@ -48,7 +48,7 @@ fi
 
 # Remove AirConnect directory
 printf "Removing AirConnect files from ${bindir}...\n"
-rm -rv "${bindir}"
+rm --recursive --force --verbose "${bindir}"
 if [ $? -eq 0 ]; then
   printf "${GREEN}AirConnect files removed successfully.${NC}\n"
 else
@@ -58,7 +58,7 @@ fi
 # Remove systemd service file if it exists
 if [ -f "${service_file}" ]; then
   printf "Removing systemd service file...\n"
-  rm -v "${service_file}"
+  rm --verbose "${service_file}"
   if [ $? -eq 0 ]; then
     printf "${GREEN}Service file removed successfully.${NC}\n"
   else
