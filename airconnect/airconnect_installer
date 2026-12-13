@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-# Define Color
+# Define colors
 RED='\033[0;31m'
 GREEN='\033[1;32m'
 YELLOW='\033[1;33m'
@@ -39,7 +39,7 @@ if [ -d "${bindir}" ]; then
 
   # Download and update the AirConnect binaries
   printf "${YELLOW}Downloading latest AirConnect binaries...${NC}\n"
-  if ! curl --silent https://api.github.com/repos/philippe44/AirConnect/releases/latest | grep browser_download_url | cut --delimiter '"' --fields 4 | xargs curl --remove-on-error --compressed --progress-bar --location --output airconnect.zip; then
+  if ! curl --silent https://api.github.com/repos/philippe44/AirConnect/releases/latest | grep browser_download_url | cut --delimiter '"' --fields 4 | grep -E '/AirConnect-[^/]+\.zip$' | head -n 1 | xargs curl --remove-on-error --compressed --progress-bar --location --output airconnect.zip; then
     printf "${RED}ERROR: ${NC}Failed to download AirConnect binaries. Exiting.\n"
     exit 1
   fi
