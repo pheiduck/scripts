@@ -48,7 +48,7 @@ fi
 
 # Remove AirConnect directory
 printf "Removing AirConnect files from ${bindir}...\n"
-rm --recursive --force --verbose "${bindir}"
+rm --recursive --verbose "${bindir}"
 if [ $? -eq 0 ]; then
   printf "${GREEN}AirConnect files removed successfully.${NC}\n"
 else
