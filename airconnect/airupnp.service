@@ -7,7 +7,7 @@ Wants=network-online.target
 [Service]
 WorkingDirectory=/var/lib/airconnect
 Environment="LOG_LEVEL=INFO"
-ExecStart=/var/lib/airconnect/airupnp-linux -g 0 -l 50:500 -Z -x /var/lib/airconnect/airupnp.xml
+ExecStart=/var/lib/airconnect/airupnp-linux -g 0 -l 50:250 -Z -x /var/lib/airconnect/airupnp.xml
 Restart=on-failure
 RestartSec=30
 ProtectProc=invisible
